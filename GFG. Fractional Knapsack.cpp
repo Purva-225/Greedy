@@ -1,4 +1,5 @@
-//TC: N + N LOG N, Sc: O(1). 
+//TC: N + ( N LOG N ). 
+//Sc: O(1). 
 
 class Solution {
   public:
