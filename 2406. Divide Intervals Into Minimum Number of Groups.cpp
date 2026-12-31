@@ -93,3 +93,37 @@ struct div{
     }
 };
 //Better from ABOVE BOTH SOLUTIONS. 
+// Tc: O( N log N + N log N + N ) = N , 
+// Sc: O(n)
+class Solution {
+public:
+
+    int minGroups(vector<vector<int>>& intervals){
+        vector<int> st,ft; 
+        int n = intervals.size(); 
+         
+         for(int i = 0; i<n; i++){
+            st.push_back(intervals[i][0]);
+            ft.push_back(intervals[i][1]); 
+         }
+       sort(st.begin(), st.end()); 
+       sort(ft.begin(), ft.end()); 
+      
+      int i = 0, j= 0; 
+      int grp = 0; 
+      int ans = 0; 
+
+      while(i < n){
+        if(st[i] <= ft[j]){
+            grp++; 
+            i++; 
+        }else{
+            grp--; 
+            j++; 
+        }
+         ans = max(ans, grp); 
+      }
+     
+      return ans; 
+    }
+};
